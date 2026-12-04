@@ -194,7 +194,7 @@ return {
     {   
         "fengys1996/okcolors.nvim",
         name = "okcolors",
-        commit = "ddba19244178c7b50f699f9832de4b8b61e5f5a6",
+        commit = "c8298ef22e6cb398c32ac623023cacfd5db4f24f",
     },
     {
         'stevearc/oil.nvim',
