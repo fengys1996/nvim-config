@@ -56,6 +56,8 @@ vim.wo.signcolumn = "yes"
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
+vim.opt.fillchars:append({ eob = " " })
+
 -- forbid wrap
 vim.o.wrap = true
 vim.wo.wrap = true
