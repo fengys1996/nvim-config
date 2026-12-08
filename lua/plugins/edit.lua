@@ -32,6 +32,8 @@ local illuminate = function()
         min_count_to_highlight = 2,
     })
 
+    require("custom.illuminate_diff")
+
     local function reference_command(name, jump)
         vim.api.nvim_create_user_command(name, function(opts)
             local arg = opts.args
