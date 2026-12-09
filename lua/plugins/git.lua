@@ -95,8 +95,10 @@ return {
         end,
     },
     {
-        "sindrets/diffview.nvim",
+        "fengys1996/diffview-plus.nvim",
         enabled = true,
+        branch = "dev",
+        commit = "47592ad3317614c912d865614c8144b23a14f103",
         event = "VeryLazy",
         config = diffview,
     },
