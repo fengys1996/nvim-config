@@ -44,8 +44,9 @@ else
     map("n", "<leader>gd", ":Gvdiffsplit<CR>", opt)
 end
 map("n", "<leader>gb", ":Git blame<CR>", opt)
-map("n", "<leader>G", ":tab G<CR>", opt)
-map("n", "<leader>g", ":G<CR>", opt)
+map("n", "<leader>gf", ":tab G<CR>", opt)
+map("n", "<leader>gg", ":DiffviewOpen<CR>", opt)
+map("n", "<leader>gs", ":G<CR>", opt)
 
 -- jump between windows: alt + hjkl
 map("n", "<A-h>", "<C-w>h", opt)
