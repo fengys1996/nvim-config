@@ -1,11 +1,5 @@
---------------------------------------------------
--- noremap=true: indicates that no remapping
--- slient=true: indicates that no redundant
--- information will be output
---------------------------------------------------
-
-local opt = { noremap = true, silent = true }
-local map = vim.api.nvim_set_keymap
+local opt = { silent = true }
+local map = vim.keymap.set
 
 -- forbid recording a macro via q
 map("n", "q", "", opt)
@@ -24,8 +18,23 @@ map("v", "<C-d>", "9j", opt)
 -- close all windows
 map("n", "<leader>Q", ":<C-U>qa!<CR>", opt)
 
--- save or quit current file
-map("n", "<leader>w", ":w<CR>", opt)
+-- Window commands: press <C-w> or <leader>w, then one of the keys below.
+-- v        Split vertically (:vsplit).
+-- s        Split horizontally (:split).
+-- n        Split horizontally and open a new empty buffer.
+-- h/j/k/l  Focus the window to the left/below/above/right.
+-- w        Cycle to the next window.
+-- p        Return to the previously focused window.
+-- q        Quit the current window (:quit).
+-- o        Keep only the current window (:only).
+-- x        Exchange the current window with a neighboring window.
+-- r        Rotate windows down or to the right.
+-- =        Equalize window sizes.
+-- H/J/K/L  Move the current window to the far left/bottom/top/right.
+-- T        Move the current window to a new tab page.
+map("n", "<leader>w", "<C-w>", { silent = true, desc = "Window management" })
+
+-- quit current file
 map("n", "<leader>q", ":q<CR>", opt)
 
 -- close current buffer
@@ -44,9 +53,8 @@ else
     map("n", "<leader>gd", ":Gvdiffsplit<CR>", opt)
 end
 map("n", "<leader>gb", ":Git blame<CR>", opt)
-map("n", "<leader>gf", ":tab G<CR>", opt)
 map("n", "<leader>gg", ":DiffviewOpen<CR>", opt)
-map("n", "<leader>gs", ":G<CR>", opt)
+map("n", "<leader>G", ":tab G<CR>", opt)
 
 -- jump between windows: alt + hjkl
 map("n", "<A-h>", "<C-w>h", opt)
