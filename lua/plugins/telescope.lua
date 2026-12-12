@@ -52,7 +52,6 @@ local make_tele_key_map = function(actions)
             ["r"] = actions.delete_buffer + actions.move_to_top,
         }
     }
-
     return keymap
 end
 
@@ -80,9 +79,7 @@ end
 
 local tele_config = function()
     local actions = require "telescope.actions"
-
     local keymap = make_tele_key_map(actions)
-
     local tele_opts = {
         defaults = {
             initial_mode = "insert",
@@ -109,7 +106,6 @@ local tele_config = function()
             rust_runnables = {},
         }
     };
-
 
     require("telescope").setup(tele_opts)
     load_fzf_native()

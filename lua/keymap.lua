@@ -8,53 +8,49 @@ map("v", "q", "", opt)
 -- go up and down
 map("n", "<C-j>", "4j", opt)
 map("n", "<C-k>", "4k", opt)
-map("n", "<C-u>", "9k", opt)
-map("n", "<C-d>", "9j", opt)
 map("v", "<C-j>", "4j", opt)
 map("v", "<C-k>", "4k", opt)
-map("v", "<C-u>", "9k", opt)
-map("v", "<C-d>", "9j", opt)
-
--- close all windows
-map("n", "<leader>Q", ":<C-U>qa!<CR>", opt)
 
 -- Window commands: press <C-w> or <leader>w, then one of the keys below.
 -- v        Split vertically (:vsplit).
 -- s        Split horizontally (:split).
 -- n        Split horizontally and open a new empty buffer.
+-- f        Open the file under the cursor in a split.
+-- gf       Open the file under the cursor in a new tab page.
 -- h/j/k/l  Focus the window to the left/below/above/right.
--- w        Cycle to the next window.
+-- t/b      Focus the top-left/bottom-right window.
+-- w/W      Cycle to the next/previous window.
 -- p        Return to the previously focused window.
 -- q        Quit the current window (:quit).
+-- c        Close the current window (:close). Refuses to close the last one.
 -- o        Keep only the current window (:only).
 -- x        Exchange the current window with a neighboring window.
 -- r        Rotate windows down or to the right.
+-- R        Rotate windows up or to the left.
 -- =        Equalize window sizes.
+-- +/-      Increase/decrease window height by the count (default 1).
+-- < / >    Decrease/increase window width by the count (default 1).
+-- _        Maximize height, or set it to the given number of lines.
+-- |        Maximize width, or set it to the given number of columns.
 -- H/J/K/L  Move the current window to the far left/bottom/top/right.
 -- T        Move the current window to a new tab page.
-map("n", "<leader>w", "<C-w>", { silent = true, desc = "Window management" })
+map("n", "<leader>w", "<C-w>", opt)
 
 -- quit current file
-map("n", "<leader>q", ":q<CR>", opt)
-
+map("n", "<leader>q", ":q<cr>", opt)
+-- close all windows
+map("n", "<leader>Q", ":<C-U>qa!<cr>", opt)
 -- close current buffer
-map("n", "<leader>cc", ":bd!<CR>", opt)
+map("n", "<leader>cc", ":bd!<cr>", opt)
 
 -- split window horizontally and vertically
-map("n", "<A-s>", ":vsp<CR>", opt)
-map("n", "<A-S>", ":sp<CR>", opt)
-
+map("n", "<A-s>", ":vsp<cr>", opt)
+map("n", "<A-S>", ":sp<cr>", opt)
 -- close current window
 map("n", "<A-c>", "<C-w>c", opt)
 
-if vim.g.screen_vertical then
-    map("n", "<leader>gd", ":Ghdiffsplit<CR>", opt)
-else
-    map("n", "<leader>gd", ":Gvdiffsplit<CR>", opt)
-end
-map("n", "<leader>gb", ":Git blame<CR>", opt)
-map("n", "<leader>gg", ":DiffviewOpen<CR>", opt)
-map("n", "<leader>G", ":tab G<CR>", opt)
+map("n", "<leader>gg", ":DiffviewOpen<cr>", opt)
+map("n", "<leader>G", ":tab G<cr>", opt)
 
 -- jump between windows: alt + hjkl
 map("n", "<A-h>", "<C-w>h", opt)
@@ -67,11 +63,9 @@ map("n", "<A-J>", "<C-w>J", opt)
 map("n", "<A-K>", "<C-w>K", opt)
 map("n", "<A-L>", "<C-w>L", opt)
 
--- adjust the width and height of the window
-map("n", "<C-=>", ":vertical resize +2<CR>", opt)
-map("n", "<C-->", ":vertical resize -2<CR>", opt)
-map("n", "+", ":resize +2<CR>", opt)
-map("n", "_", ":resize -2<CR>", opt)
+-- adjust the width of the window
+map("n", "<C-=>", ":vertical resize +2<cr>", opt)
+map("n", "<C-->", ":vertical resize -2<cr>", opt)
 
 map("t", "<Esc>", "<C-\\><C-n>", opt)
 

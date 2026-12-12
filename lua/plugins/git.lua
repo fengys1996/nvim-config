@@ -41,8 +41,9 @@ local gitsigns_attach = function(bufnr)
 
     map('n', '<leader>hp', gitsigns.preview_hunk)
 
-    map('n', '<leader>hd', gitsigns.diffthis)
-    map('n', '<leader>hD', function() gitsigns.diffthis('~') end)
+    map('n', '<leader>gb', gitsigns.blame, { desc = 'blame current file' })
+    map('n', '<leader>gd', gitsigns.diffthis)
+    map('n', '<leader>gD', function() gitsigns.diffthis('~') end)
 
     map('n', '<leader>hq', gitsigns.setqflist)
     map('n', '<leader>hQ', function() gitsigns.setqflist('all') end)
