@@ -14,7 +14,7 @@ return {
         "williamboman/mason.nvim",
         cmd = "Mason",
         opts = {
-            install_root_dir = require("config").language_server_bin_path,
+            install_root_dir = require("paths").mason_root,
             -- PATH = "append",
         }
     },

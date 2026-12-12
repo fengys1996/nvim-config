@@ -2,7 +2,7 @@ local runtime_path = vim.split(package.path, ';')
 table.insert(runtime_path, 'lua/?.lua')
 table.insert(runtime_path, 'lua/?/init.lua')
 
-local bin_path = require("config").language_server_bin_path .. "bin/lua-language-server"
+local bin_path = vim.fs.joinpath(require("paths").mason_root, "bin", "lua-language-server")
 
 return {
 	cmd = { bin_path },

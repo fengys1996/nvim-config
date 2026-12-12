@@ -1,22 +1,3 @@
-local function everforest()
-    require("everforest").setup({
-        -- Options
-        -- - soft
-        -- - medium
-        -- - hard
-        background = "hard",
-        transparent_background_level = 0,
-        italics = false,
-        disable_italic_comments = true,
-        sign_column_background = "none",
-        on_highlights = function(hl, palette)
-            hl.NvimTreeCursorLine = { fg = palette.None, bg = palette.bg1, sp = palette.none }
-            hl.NvimTreeNormal = { fg = palette.none, bg = palette.none, sp = palette.none }
-            hl.NvimTreeEndOfBuffer = { fg = palette.none, bg = palette.none, sp = palette.none }
-        end,
-    })
-end
-
 local bqf_opts = {
     func_map = {
         open = '<CR>',
@@ -78,84 +59,6 @@ local lualine_opts = {
 };
 
 return {
-    ---------------------- Color schema ----------------------
-    {
-        "ellisonleao/gruvbox.nvim",
-        enabled = true,
-        lazy = false,
-        priority = 1000,
-        config = true
-    },
-    {
-        "fengys1996/nightfox.nvim",
-        -- dir = "/home/fys/projects/nightfox.nvim",
-        enabled = true,
-        lazy = false,
-        priority = 1000,
-        config = true
-    },
-    {
-        "sainnhe/gruvbox-material",
-        enabled = true,
-        lazy = false,
-        priority = 1000,
-        config = true
-    },
-    {
-        "rebelot/kanagawa.nvim",
-        enabled = false,
-        lazy = false,
-        priority = 1000,
-        config = true
-    },
-    {
-        "neanias/everforest-nvim",
-        lazy = true,
-        priority = 1000,
-        config = everforest
-    },
-    {
-        "catppuccin/nvim",
-        enabled = false,
-        name = "catppuccin",
-        priority = 1000,
-    },
-    {
-        "olimorris/onedarkpro.nvim",
-        enabled = false,
-        priority = 1000,
-        config = function()
-            require("onedarkpro").setup({
-                colors = {
-                    cursorline = "#D9D9D9"
-                },
-                options = {
-                    cursorline = true
-                }
-            })
-        end
-    },
-    {
-        'projekt0n/github-nvim-theme',
-        config = function()
-            require('github-theme').setup({
-                options = {
-                    styles = {
-                        comments = "italic",
-                    },
-                }
-            })
-        end
-    },
-    {
-        "loctvl842/monokai-pro.nvim",
-        enabled = false,
-        lazy = false,
-        priority = 1000,
-        config = function()
-            require("monokai-pro").setup()
-        end,
-    },
     ---------------------- Others ----------------------
     {
         "j-hui/fidget.nvim",
@@ -190,11 +93,6 @@ return {
         opts = {
             enabled = false,
         },
-    },
-    {   
-        "fengys1996/okcolors.nvim",
-        name = "okcolors",
-        commit = "206a2160a215342229d790b515e49184ee0eabbe",
     },
     {
         'stevearc/oil.nvim',

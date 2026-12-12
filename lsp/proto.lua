@@ -1,4 +1,4 @@
-local bin_path = require("config").language_server_bin_path .. "bin/protols"
+local bin_path = vim.fs.joinpath(require("paths").mason_root, "bin", "protols")
 
 return {
 	cmd = { bin_path },
