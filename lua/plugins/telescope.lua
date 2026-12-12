@@ -1,25 +1,22 @@
 local tele_shortcut_key = {
+    { "<leader>fp", "<cmd>Telescope<cr>"},
     { "<leader>fh", "<cmd>lua require('telescope.builtin').pickers()<cr>" },
 
-    { "<C-f>",      "<cmd>lua require('telescope.builtin').find_files()<cr>" },
     { "<leader>ff", "<cmd>lua require('telescope.builtin').find_files()<cr>" },
-
-    { "<C-p>",      "<cmd>lua require('telescope.builtin').live_grep()<cr>" },
-    { "<leader>fg", "<cmd>lua require('telescope.builtin').live_grep()<cr>" },
-
-    { "<C-b>",      "<cmd>lua require('telescope.builtin').buffers()<cr>" },
+    { "<leader>fF", ":Telescope find_files cwd=", desc = "Find files in directory" },
     { "<leader>fb", "<cmd>lua require('telescope.builtin').buffers()<cr>" },
 
-    { "<C-e>",      "<cmd>lua require('telescope.builtin').oldfiles()<cr>" },
+    { "<leader>fg", "<cmd>lua require('telescope.builtin').live_grep()<cr>" },
+    { "<leader>fG", ":Telescope live_grep cwd=", desc = "Grep in directory" },
+
     { "<leader>fe", "<cmd>lua require('telescope.builtin').oldfiles()<cr>" },
     { "<leader>fj", "<cmd>lua require('telescope.builtin').jumplist()<cr>" },
+    { "<leader>fm",  "<cmd>lua require('telescope.builtin').marks()<cr>" },
+
     { "<leader>fs", "<cmd>lua require('telescope.builtin').lsp_dynamic_workspace_symbols()<cr>" },
-    { "<leader>m",  "<cmd>lua require('telescope.builtin').marks()<cr>" },
-
     { "<leader>fd", "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>" },
-    { "<C-e>",      "<cmd>lua require('telescope.builtin').oldfiles()<cr>" },
 
-    { "<C-t>",      "<cmd>Telescope tabs tabs<cr>" },
+    { "<leader>ft", "<cmd>Telescope tabs tabs<cr>" },
     { "<leader>rU", "<cmd>Telescope rust_runnables<cr>" },
 }
 
@@ -59,6 +56,12 @@ local make_tele_key_map = function(actions)
     return keymap
 end
 
+-- fzf-native lets find_files combine path filters with spaces (AND).
+--   index .rs$          fuzzy-match index in paths ending in .rs
+--   'init .lua$         require contiguous "init" and the .lua suffix
+--   'index .rs$ !tests/ exclude paths containing tests/
+--   ^src/mito2/ .rs$    match .rs files under src/mito2/ from the search root
+--   .toml$ | .yaml$     match either suffix (spaces around |)
 local load_fzf_native = function()
     local ok, msg = pcall(require("telescope").load_extension, "fzf")
     if not ok then
@@ -112,19 +115,6 @@ local tele_config = function()
     load_fzf_native()
     load_extension("rust_runnables")
     load_extension("tabs")
-
-    vim.api.nvim_create_user_command(
-        "Tl",
-        function(opts)
-            vim.cmd("Telescope " .. opts.args)
-        end,
-        {
-            nargs = "*",
-            complete = function(_, _)
-                return vim.fn.getcompletion("Telescope ", "cmdline")
-            end,
-        }
-    )
 end
 
 return {
@@ -140,5 +130,18 @@ return {
     {
         "nvim-telescope/telescope-fzf-native.nvim",
         build = 'make'
+    },
+    {
+        "ibhagwan/fzf-lua",
+        enabled = true,
+        -- optional for icon support
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        -- or if using mini.icons/mini.nvim
+        -- dependencies = { "nvim-mini/mini.icons" },
+        ---@module "fzf-lua"
+        ---@type fzf-lua.Config|{}
+        ---@diagnostic disable: missing-fields
+        opts = {}
+        ---@diagnostic enable: missing-fields
     }
 }
