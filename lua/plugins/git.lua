@@ -99,7 +99,7 @@ return {
         "fengys1996/diffview-plus.nvim",
         enabled = true,
         branch = "dev",
-        commit = "47592ad3317614c912d865614c8144b23a14f103",
+        commit = "39adb3af7aa7f26e7acd6e3ff04fd4095aae7044",
         event = "VeryLazy",
         config = diffview,
     },

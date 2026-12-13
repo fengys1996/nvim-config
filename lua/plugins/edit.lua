@@ -219,7 +219,7 @@ return {
         enabled = true,
         lazy = true,
         keys = {
-            { "<leader>n", "<cmd>Outline<cr>", mode = { "n", "t" } },
+            { "<leader>n", "<cmd>Outline<cr>", mode = "n" },
         },
         opts = symbols,
     },
