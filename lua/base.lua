@@ -69,6 +69,7 @@ vim.bo.autoread = true
 -- bottom
 vim.o.splitbelow = true
 vim.o.splitright = true
+vim.opt.diffopt:append("context:3")
 
 -- style
 vim.o.termguicolors = true

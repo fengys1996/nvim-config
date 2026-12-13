@@ -17,6 +17,7 @@ local tele_shortcut_key = {
     { "<leader>fd", "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>" },
 
     { "<leader>ft", "<cmd>Telescope tabs tabs<cr>" },
+    { "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Git status" },
     { "<leader>rU", "<cmd>Telescope rust_runnables<cr>" },
 }
 
@@ -77,6 +78,32 @@ local function load_extension(name)
     end
 end
 
+local function diff_git_status_file(prompt_bufnr, base)
+    local entry = require("telescope.actions.state").get_selected_entry()
+    if not entry then
+        return
+    end
+    if vim.fn.filereadable(entry.path) == 0 then
+        vim.notify("No working-tree file to open. See the Git Status preview.")
+        return
+    end
+
+    require("telescope.actions").select_default(prompt_bufnr)
+    local bufnr = vim.api.nvim_get_current_buf()
+    local gitsigns = require("gitsigns")
+    -- The first diff needs the index text loaded by Gitsigns' initial update.
+    if not vim.wait(2000, function()
+        local status = vim.b[bufnr].gitsigns_status_dict
+        return status and status.changed ~= nil
+    end) then
+        vim.notify("Gitsigns is unavailable for " .. entry.path, vim.log.levels.WARN)
+        return
+    end
+    if vim.api.nvim_get_current_buf() == bufnr then
+        gitsigns.diffthis(base)
+    end
+end
+
 local tele_config = function()
     local actions = require "telescope.actions"
     local keymap = make_tele_key_map(actions)
@@ -90,6 +117,19 @@ local tele_config = function()
             },
         },
         pickers = {
+            git_status = {
+                initial_mode = "normal",
+                attach_mappings = function(_, map)
+                    local function diff_previous(buf)
+                        diff_git_status_file(buf, "~")
+                    end
+                    map("n", "g", diff_git_status_file, { nowait = true })
+                    map("n", "G", diff_previous)
+                    map("i", "<C-g>", diff_git_status_file)
+                    map("i", "<C-S-g>", diff_previous)
+                    return true
+                end,
+            },
             -- optional themes: dropdown, cursor, ivy
             find_files = {
                 theme = "ivy",
@@ -130,6 +170,7 @@ return {
     {
         "ibhagwan/fzf-lua",
         enabled = true,
+        lazy = true,
         -- optional for icon support
         dependencies = { "nvim-tree/nvim-web-devicons" },
         -- or if using mini.icons/mini.nvim
