@@ -8,6 +8,7 @@
 --------------------------------------------------
 
 vim.o.cmdheight = 1
+vim.opt.shell = "fish"
 
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4

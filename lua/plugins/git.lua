@@ -60,6 +60,11 @@ local gitsigns_opts = {
 local diffview = function()
     local actions = require("diffview.actions")
     require("diffview").setup({
+        hooks = {
+            diff_buf_win_enter = function(_, winid)
+                vim.wo[winid].foldcolumn = "0"
+            end,
+        },
         keymaps = {
             disable_defaults = false,
             file_panel = {
