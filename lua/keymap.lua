@@ -11,7 +11,7 @@ map("n", "<C-k>", "4k", opt)
 map("v", "<C-j>", "4j", opt)
 map("v", "<C-k>", "4k", opt)
 
--- Window commands: press <C-w> or <leader>w, then one of the keys below.
+-- Window commands: press <C-w>, then one of the keys below.
 -- v        Split vertically (:vsplit).
 -- s        Split horizontally (:split).
 -- n        Split horizontally and open a new empty buffer.
@@ -34,8 +34,8 @@ map("v", "<C-k>", "4k", opt)
 -- |        Maximize width, or set it to the given number of columns.
 -- H/J/K/L  Move the current window to the far left/bottom/top/right.
 -- T        Move the current window to a new tab page.
-map("n", "<leader>w", "<C-w>", opt)
 
+map("n", "<leader>w", "<cmd>write<cr>", opt)
 -- quit current file
 map("n", "<leader>q", ":q<cr>", opt)
 -- close all windows
@@ -64,8 +64,12 @@ map("n", "<A-K>", "<C-w>K", opt)
 map("n", "<A-L>", "<C-w>L", opt)
 
 -- adjust the width of the window
-map("n", "<C-=>", ":vertical resize +2<cr>", opt)
-map("n", "<C-->", ":vertical resize -2<cr>", opt)
+map("n", "<A-S-,>", "<C-w><lt>", opt)
+map("n", "<A-S-.>", "<C-w>>", opt)
+
+-- adjust the height of the window
+map("n", "<A-->", "<C-w>-", opt)
+map("n", "<A-S-->", "<C-w>+", opt)
 
 map("t", "<Esc>", "<C-\\><C-n>", opt)
 
