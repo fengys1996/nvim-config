@@ -23,7 +23,7 @@ return {
         enabled = true,
         name = "okcolors",
         priority = 1000,
-        commit = "206a2160a215342229d790b515e49184ee0eabbe"
+        commit = "a859c794e3da3c67f66229958791a080d9428993"
     },
     {
         "fengys1996/nightfox.nvim",
