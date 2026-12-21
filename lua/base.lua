@@ -22,6 +22,8 @@ vim.o.laststatus = 3
 -- vim.opt.keymap = "dvorak"
 vim.opt.updatetime = 500
 
+vim.opt.showtabline = 2
+
 vim.g.history = 100000
 
 -- set leader key
