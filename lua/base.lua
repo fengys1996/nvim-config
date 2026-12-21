@@ -22,8 +22,6 @@ vim.o.laststatus = 3
 -- vim.opt.keymap = "dvorak"
 vim.opt.updatetime = 500
 
-vim.opt.showtabline = 2
-
 vim.g.history = 100000
 
 -- set leader key
@@ -82,7 +80,7 @@ vim.opt.termguicolors = true
 vim.o.timeoutlen = 500
 
 -- always show tableline
-vim.o.showtabline = 0
+vim.o.showtabline = 2
 
 -- disable show vim mode, since using plugin to do
 -- vim.o.showmode = true
