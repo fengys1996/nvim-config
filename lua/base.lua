@@ -79,8 +79,9 @@ vim.opt.termguicolors = true
 -- the time(ms) for waitting for keyboard combo
 vim.o.timeoutlen = 500
 
--- always show tableline
+-- Always show the tabline.
 vim.o.showtabline = 2
+vim.o.tabline = "%!v:lua.require'custom.tabline'()"
 
 -- disable show vim mode, since using plugin to do
 -- vim.o.showmode = true
