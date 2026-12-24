@@ -1,5 +1,18 @@
 local api = vim.api
 
+-- Match the active tmux window and keep the rest of the bar white.
+local function set_highlights()
+    api.nvim_set_hl(0, "TabLineSel", { bg = "#607c66", fg = "#ffffff", bold = true })
+    api.nvim_set_hl(0, "TabLine", { bg = "#ffffff", fg = "#3a454a" })
+    api.nvim_set_hl(0, "TabLineFill", { bg = "#ffffff", fg = "#a0a0a0" })
+end
+
+set_highlights()
+api.nvim_create_autocmd("ColorScheme", {
+    group = api.nvim_create_augroup("CustomTabline", { clear = true }),
+    callback = set_highlights,
+})
+
 local function tab_label(tab)
     local diffview = package.loaded["diffview.lib"]
     local is_diff = diffview and diffview.tabpage_to_view(tab)
