@@ -16,7 +16,8 @@ local tele_shortcut_key = {
     { "<leader>fs", "<cmd>lua require('telescope.builtin').lsp_dynamic_workspace_symbols()<cr>" },
     { "<leader>fd", "<cmd>lua require('telescope.builtin').lsp_document_symbols()<cr>" },
 
-    { "<leader>ft", "<cmd>Telescope tabs tabs<cr>" },
+    { "<leader>ft", require("custom.terminal").find, desc = "Find terminals" },
+    { "<leader>fT", "<cmd>Telescope tabs tabs<cr>", desc = "Find tabs" },
     { "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Git status" },
     { "<leader>rU", "<cmd>Telescope rust_runnables<cr>" },
 }

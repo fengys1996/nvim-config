@@ -8,7 +8,8 @@
 --------------------------------------------------
 
 vim.o.cmdheight = 1
-vim.opt.shell = "fish"
+-- Neovim compares the terminal's absolute argv[0] with 'shell' on exit.
+vim.opt.shell = vim.fn.exepath("fish")
 
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4

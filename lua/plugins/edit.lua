@@ -212,6 +212,7 @@ return {
         config = function()
             require('houdini').setup {
                 mappings = { 'jk' },
+                escape_sequences = { t = false },
             }
         end,
     },
