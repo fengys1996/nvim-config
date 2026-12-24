@@ -71,7 +71,6 @@ map("n", "<A-S-.>", "<C-w>>", opt)
 map("n", "<A-->", "<C-w>-", opt)
 map("n", "<A-S-->", "<C-w>+", opt)
 
-map("t", "<Esc>", "<C-\\><C-n>", opt)
 
 map("t", "<A-h>", [[ <C-\><C-N><C-w>h ]], opt)
 map("t", "<A-j>", [[ <C-\><C-N><C-w>j ]], opt)

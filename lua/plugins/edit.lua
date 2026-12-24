@@ -145,6 +145,14 @@ end
 
 return {
     {
+        "keaising/im-select.nvim",
+        main = "im_select",
+        opts = {
+            set_default_events = { "InsertLeave", "CmdlineLeave", "TermLeave" },
+            set_previous_events = { "InsertEnter", "TermEnter" },
+        },
+    },
+    {
         "smoka7/hop.nvim",
         tag = "v2.7.2",
         keys = {
