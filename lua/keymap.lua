@@ -52,6 +52,17 @@ map("n", "<A-c>", "<C-w>c", opt)
 map("n", "<leader>gg", ":DiffviewOpen<cr>", opt)
 map("n", "<leader>G", ":tab G<cr>", opt)
 
+-- Jump between tabs without leaving terminal input mode first.
+for index = 1, 4 do
+    map({ "n", "t" }, "<A-" .. index .. ">", function()
+        if index <= vim.fn.tabpagenr("$") then
+            vim.cmd.tabnext(index)
+        end
+    end, { desc = "Go to tab " .. index })
+end
+map({ "n", "t" }, "<A-n>", "<cmd>tabnext<cr>", opt)
+map({ "n", "t" }, "<A-p>", "<cmd>tabprevious<cr>", opt)
+
 -- jump between windows: alt + hjkl
 map("n", "<A-h>", "<C-w>h", opt)
 map("n", "<A-j>", "<C-w>j", opt)
