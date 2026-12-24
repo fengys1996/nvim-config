@@ -59,6 +59,10 @@ local gitsigns_opts = {
 
 local diffview = function()
     local actions = require("diffview.actions")
+    local disable_e = { "n", "<leader>e", false }
+    local focus = { "n", "<leader>ll", actions.focus_files, { desc = "Focus the file panel." } }
+    local toggle = { "n", "<A-m>", actions.toggle_files, { desc = "Toggle the file panel." } }
+
     require("diffview").setup({
         hooks = {
             diff_buf_win_enter = function(_, winid)
@@ -67,12 +71,9 @@ local diffview = function()
         },
         keymaps = {
             disable_defaults = false,
-            file_panel = {
-                { "n", "<A-m>", actions.toggle_files, { desc = "Toggle the file panel." } },
-            },
-            view = {
-                { "n", "<A-m>", actions.toggle_files, { desc = "Toggle the file panel." } },
-            },
+            view = { disable_e, focus, toggle },
+            file_panel = { disable_e, focus, toggle },
+            file_history_panel = { disable_e, focus },
         }
     })
 end
