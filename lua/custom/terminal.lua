@@ -6,9 +6,6 @@ local function enter()
     vim.wo.relativenumber = false
     vim.wo.foldcolumn = "0"
     vim.wo.signcolumn = "no"
-    if api.nvim_get_chan_info(vim.bo.channel).exitcode == -1 then
-        vim.cmd.startinsert()
-    end
 end
 
 function M.open()
