@@ -49,7 +49,10 @@ map("n", "<A-S>", ":sp<cr>", opt)
 -- close current window
 map("n", "<A-c>", "<C-w>c", opt)
 
-map("n", "<leader>gg", ":DiffviewOpen<cr>", opt)
+map("n", "<leader>gg", function()
+    vim.cmd.DiffviewOpen()
+    require("diffview.actions").focus_files()
+end, { desc = "Open Diffview and focus the file panel" })
 map("n", "<leader>G", ":tab G<cr>", opt)
 
 -- Jump between tabs without leaving terminal input mode first.
