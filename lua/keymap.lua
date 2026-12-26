@@ -91,7 +91,9 @@ map("n", "<leader>tt", terminal.tab, { desc = "Terminal in new tab" })
 map("n", "<leader>th", terminal.horizontal, { desc = "Terminal below" })
 map("n", "<leader>tv", terminal.vertical, { desc = "Terminal on the right" })
 
-map("t", "<A-Esc>", [[<C-\><C-n>]], opt)
+-- Escape to Normal mode; Alt+Esc passes Escape to the terminal.
+map("t", "<Esc>", [[<C-\><C-n>]], opt)
+map("t", "<A-Esc>", "<Esc>", opt)
 map("t", "<A-h>", [[<C-\><C-n><C-w>h]], opt)
 map("t", "<A-j>", [[<C-\><C-n><C-w>j]], opt)
 map("t", "<A-k>", [[<C-\><C-n><C-w>k]], opt)
